@@ -1,0 +1,46 @@
+#include <cmath>
+#include <iostream>
+
+bool isPrime(int n) {
+    // Numbers <= 1 are not prime
+    if (n <= 1) {
+        return false;
+    }
+
+    // 2 is the only even prime number
+    if (n == 2) {
+        return true;
+    }
+
+    // Eliminate other even numbers
+    if (n % 2 == 0) {
+        return false;
+    }
+
+    // Check odd divisors up to the square root of n
+    int limit = static_cast<int>(std::sqrt(n));
+    for (int d = 3; d <= limit; d += 2) {
+        if (n % d == 0) {
+            return false;
+        }
+    }
+
+    return true;
+}
+
+int main() {
+    int number;
+    std::cout << "Enter an integer: ";
+    if (!(std::cin >> number)) {
+        std::cerr << "Invalid input. Please enter a valid integer.\n";
+        return 1;
+    }
+
+    if (isPrime(number)) {
+        std::cout << number << " is a prime number.\n";
+    } else {
+        std::cout << number << " is NOT a prime number.\n";
+    }
+
+    return 0;
+}
